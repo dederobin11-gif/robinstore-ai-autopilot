@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ROBINSTORE AI AFFILIATE AUTOPILOT</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #141b29;
+      --card-2: #1b2436;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263248;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 16px 36px;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #132038 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    .sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .row-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      flex: 1;
+      min-width: 140px;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06131f;
+    }
+
+    .btn-success {
+      background: var(--accent-2);
+      color: #052010;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--accent-2);
+      min-height: 18px;
+    }
+
+    .queue-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .queue-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .queue-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .queue-text {
+      font-size: 13px;
+      color: var(--text);
+      white-space: pre-line;
+      line-height: 1.45;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="badge">Android Autopilot Ready</div>
+      <h1>ROBINSTORE AI AFFILIATE AUTOPILOT</h1>
+      <p class="sub">Generator draf promosi afiliasi, antrean konten harian, dan penyimpanan lokal otomatis di perangkat.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Antrean Draf</div>
+        <div class="stat-val" id="countDrafts">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Target Harian</div>
+        <div class="stat-val">5 Post</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Mode Simpan</div>
+        <div class="stat-val">Lokal</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Buat Draf Afiliasi Otomatis</h2>
+
+      <label for="productName">Nama Produk / Niche</label>
+      <input id="productName" type="text" placeholder="Contoh: Mic Wireless Clip-On untuk Konten" />
+
+      <label for="affiliateLink">Link Afiliasi</label>
+      <input id="affiliateLink" type="url" placeholder="https://contoh.link/produk-anda" />
+
+      <label for="platform">Platform Tujuan</label>
+      <select id="platform">
+        <option value="TikTok & Reels">TikTok & Reels</option>
+        <option value="WhatsApp & Telegram">WhatsApp & Telegram</option>
+        <option value="YouTube Shorts">YouTube Shorts</option>
+        <option value="Facebook & Threads">Facebook & Threads</option>
+      </select>
+
+      <label for="captionOutput">Hasil Draf Caption</label>
+      <textarea id="captionOutput" placeholder="Klik 'Generate Draf' untuk menyusun teks promosi..."></textarea>
+
+      <div class="row-btns">
+        <button class="btn-primary" id="btnGenerate" type="button">Generate Draf</button>
+        <button class="btn-success" id="btnSaveQueue" type="button">Simpan ke Antrean</button>
+        <button class="btn-secondary" id="btnCopy" type="button">Salin Teks</button>
+      </div>
+      <div class="status" id="statusMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Daftar Antrean Tersimpan</h2>
+      <div id="queueList">
+        <p class="sub">Belum ada draf tersimpan. Buat draf di atas lalu simpan ke antrean.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "robinstore_autopilot_queue_v1";
+    const productInput = document.getElementById("productName");
+    const linkInput = document.getElementById("affiliateLink");
+    const platformInput = document.getElementById("platform");
+    const captionOutput = document.getElementById("captionOutput");
+    const queueList = document.getElementById("queueList");
+    const countDrafts = document.getElementById("countDrafts");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function setStatus(msg) {
+      statusMsg.textContent = msg;
+      setTimeout(() => {
+        if (statusMsg.textContent === msg) statusMsg.textContent = "";
+      }, 3000);
+    }
+
+    function loadQueue() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveQueue(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      renderQueue();
+    }
+
+    function renderQueue() {
+      const items = loadQueue();
+      countDrafts.textContent = String(items.length);
+
+      if (!items.length) {
+        queueList.innerHTML = '<p class="sub">Belum ada draf tersimpan. Buat draf di atas lalu simpan ke antrean.</p>';
+        return;
+      }
+
+      queueList.innerHTML = items
+        .map((item, idx) => `
+          <div class="queue-item">
+            <div class="queue-top">
+              <span>#${idx + 1} • ${escapeHtml(item.platform)}</span>
+              <span>${escapeHtml(item.product)}</span>
+            </div>
+            <p class="queue-text">${escapeHtml(item.caption)}</p>
+          </div>
+        `)
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("btnGenerate").addEventListener("click", () => {
+      const product = productInput.value.trim() || "Produk Unggulan Pilihan";
+      const link = linkInput.value.trim() || "(Tambahkan link afiliasi Anda)";
+      const platform = platformInput.value;
+
+      captionOutput.value =
+`Lagi cari rekomendasi praktis buat kebutuhan harian? Cek ${product} ini—praktis dipakai dan cocok untuk rutinitasmu di ${platform}.
+
+Keunggulan utama:
+- Desain ringkas & mudah digunakan
+- Cocok untuk pemakaian harian maupun konten
+- Kualitas sesuai kebutuhan
+
+Cek detail & promonya di sini:
+${link}
+
+#Robinstore #RekomendasiProduk #Afiliasi #Autopilot`;
+
+      setStatus("Draf promosi berhasil dibuat.");
+    });
+
+    document.getElementById("btnSaveQueue").addEventListener("click", () => {
+      const caption = captionOutput.value.trim();
+      if (!caption) {
+        setStatus("Buat atau isi draf terlebih dahulu sebelum menyimpan.");
+        return;
+      }
+
+      const items = loadQueue();
+      items.unshift({
+        product: productInput.value.trim() || "Produk Unggulan",
+        platform: platformInput.value,
+        caption,
+        createdAt: new Date().toISOString()
+      });
+      saveQueue(items);
+      setStatus("Draf tersimpan ke antrean lokal.");
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const text = captionOutput.value.trim();
+      if (!text) {
+        setStatus("Tidak ada teks untuk disalin.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus("Teks berhasil disalin ke clipboard.");
+      } catch {
+        captionOutput.select();
+        document.execCommand("copy");
+        setStatus("Teks disalin.");
+      }
+    });
+
+    renderQueue();
+  </script>
+</body>
+  </html>
