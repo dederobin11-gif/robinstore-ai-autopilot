@@ -2,82 +2,82 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ROBINSTORE AI AFFILIATE AUTOPILOT</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #141b29;
-      --card-2: #1b2436;
+      --bg: #08111e;
+      --card: #111e33;
+      --card-2: #162742;
+      --border: #243b5e;
+      --text: #eef4ff;
+      --muted: #94a8c7;
       --accent: #38bdf8;
       --accent-2: #22c55e;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #263248;
+      --gold: #eab308;
+      --danger: #ef4444;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: linear-gradient(180deg, #07101d 0%, #0b1628 100%);
       color: var(--text);
-      min-height: 100vh;
-      padding: 18px 16px 36px;
+      padding: 16px;
+      padding-bottom: 48px;
+      line-height: 1.45;
     }
 
-    .app {
+    .container {
       max-width: 680px;
       margin: 0 auto;
     }
 
-    .header {
-      background: linear-gradient(135deg, #132038 0%, #0f172a 100%);
+    .hero {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .badge {
       display: inline-block;
+      background: rgba(234, 179, 8, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(234, 179, 8, 0.35);
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      letter-spacing: 0.6px;
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
 
     h1 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      line-height: 1.3;
+      font-size: 22px;
+      line-height: 1.2;
+      margin-bottom: 6px;
     }
 
-    .sub {
-      margin: 0;
-      font-size: 13px;
+    .subtitle {
       color: var(--muted);
-      line-height: 1.5;
+      font-size: 13px;
     }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .stat {
+    .stat-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -91,301 +91,628 @@
     }
 
     .stat-val {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
-      color: var(--text);
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
     }
 
     .card-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-      margin: 0 0 12px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
     }
 
     label {
       display: block;
       font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
       margin-bottom: 6px;
     }
 
     input, select, textarea {
       width: 100%;
-      background: var(--card-2);
+      background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 11px 12px;
       font-size: 14px;
-      margin-bottom: 12px;
-      outline: none;
     }
 
     input:focus, select:focus, textarea:focus {
+      outline: none;
       border-color: var(--accent);
     }
 
     textarea {
-      min-height: 110px;
+      min-height: 82px;
       resize: vertical;
-      line-height: 1.5;
     }
 
-    .row-btns {
-      display: flex;
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      flex-wrap: wrap;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
     }
 
     button {
-      flex: 1;
-      min-width: 140px;
       border: none;
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 12px 14px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      color: #05101d;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #06131f;
     }
 
     .btn-success {
       background: var(--accent-2);
-      color: #052010;
     }
 
     .btn-secondary {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-    }
-
-    .status {
-      margin-top: 10px;
+      padding: 8px 11px;
       font-size: 12px;
-      color: var(--accent-2);
-      min-height: 18px;
+      border-radius: 10px;
     }
 
-    .queue-item {
-      background: var(--card-2);
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 8px 11px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .out-group {
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       margin-bottom: 10px;
     }
 
-    .queue-item:last-child {
-      margin-bottom: 0;
+    .out-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .out-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .queue-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
     }
 
     .queue-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
       margin-bottom: 6px;
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 600;
     }
 
-    .queue-text {
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .pill-done {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+
+    .queue-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+
+    .queue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
       font-size: 13px;
-      color: var(--text);
-      white-space: pre-line;
-      line-height: 1.45;
-      margin: 0;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 18px 8px;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div class="badge">Android Autopilot Ready</div>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">LUXURY HAND-HOLDING STUDIO</div>
       <h1>ROBINSTORE AI AFFILIATE AUTOPILOT</h1>
-      <p class="sub">Generator draf promosi afiliasi, antrean konten harian, dan penyimpanan lokal otomatis di perangkat.</p>
+      <p class="subtitle">Fokus shot tangan memegang produk dengan nuansa realistis &amp; mewah, lengkap dengan prompt visual, caption, hashtag, dan jadwal harian.</p>
     </div>
 
     <div class="stats">
-      <div class="stat">
+      <div class="stat-box">
         <div class="stat-label">Antrean Draf</div>
-        <div class="stat-val" id="countDrafts">0</div>
+        <div class="stat-val" id="statQueue">0</div>
       </div>
-      <div class="stat">
-        <div class="stat-label">Target Harian</div>
-        <div class="stat-val">5 Post</div>
+      <div class="stat-box">
+        <div class="stat-label">Post Hari Ini</div>
+        <div class="stat-val" id="statToday">0 / 5</div>
       </div>
-      <div class="stat">
+      <div class="stat-box">
         <div class="stat-label">Mode Simpan</div>
         <div class="stat-val">Lokal</div>
       </div>
     </div>
 
     <div class="card">
-      <h2 class="card-title">Buat Draf Afiliasi Otomatis</h2>
+      <div class="card-title">Konsep Tangan &amp; Produk Mewah</div>
 
-      <label for="productName">Nama Produk / Niche</label>
-      <input id="productName" type="text" placeholder="Contoh: Mic Wireless Clip-On untuk Konten" />
-
-      <label for="affiliateLink">Link Afiliasi</label>
-      <input id="affiliateLink" type="url" placeholder="https://contoh.link/produk-anda" />
-
-      <label for="platform">Platform Tujuan</label>
-      <select id="platform">
-        <option value="TikTok & Reels">TikTok & Reels</option>
-        <option value="WhatsApp & Telegram">WhatsApp & Telegram</option>
-        <option value="YouTube Shorts">YouTube Shorts</option>
-        <option value="Facebook & Threads">Facebook & Threads</option>
-      </select>
-
-      <label for="captionOutput">Hasil Draf Caption</label>
-      <textarea id="captionOutput" placeholder="Klik 'Generate Draf' untuk menyusun teks promosi..."></textarea>
-
-      <div class="row-btns">
-        <button class="btn-primary" id="btnGenerate" type="button">Generate Draf</button>
-        <button class="btn-success" id="btnSaveQueue" type="button">Simpan ke Antrean</button>
-        <button class="btn-secondary" id="btnCopy" type="button">Salin Teks</button>
+      <div class="field">
+        <label for="productLink">Link Produk / Afiliasi (Shopee / TikTok / Lainnya)</label>
+        <input id="productLink" type="url" placeholder="https://s.shopee.co.id/... atau https://vt.tiktok.com/..." oninput="autoDetectFromLink()" />
       </div>
-      <div class="status" id="statusMsg"></div>
+
+      <div class="field">
+        <label for="productName">Nama Produk / Niche</label>
+        <input id="productName" type="text" placeholder="Contoh: Parfum Oud Elegan / Jam Tangan Minimalis" />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="handPose">Gaya Pegangan Tangan</label>
+          <select id="handPose">
+            <option value="Tangan elegan memegang produk di tengah frame">Elegan di Tengah Frame</option>
+            <option value="Close-up tangan memutar atau memiringkan produk">Close-Up Sudut Detail</option>
+            <option value="Tangan membuka kemasan dengan gerakan halus">Unboxing Halus &amp; Rapi</option>
+            <option value="Tangan menaruh produk di atas permukaan meja">Meletakkan di Meja Mewah</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="luxuryMood">Nuansa &amp; Pencahayaan Mewah</label>
+          <select id="luxuryMood">
+            <option value="Warm Luxury Marble & Soft Golden Light">Warm Marble &amp; Cahaya Hangat</option>
+            <option value="Dark Moody Studio & Rim Light">Dark Moody Studio &amp; Rim Light</option>
+            <option value="Clean Minimalist Stone & Natural Sun">Minimalis Batu Alam &amp; Sunlight</option>
+            <option value="Brushed Gold & Velvet Accent">Aksen Gold Halus &amp; Velvet</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="platformSelect">Platform Tujuan</label>
+          <select id="platformSelect">
+            <option value="TikTok & Shopee">TikTok &amp; Shopee</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Shopee">Shopee Video</option>
+            <option value="Reels & Shorts">Reels &amp; Shorts</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="slotSelect">Slot Jadwal Harian</label>
+          <select id="slotSelect">
+            <option value="07:30 (Pagi)">07:30 (Pagi)</option>
+            <option value="12:00 (Siang)">12:00 (Siang)</option>
+            <option value="16:30 (Sore)">16:30 (Sore)</option>
+            <option value="19:30 (Prime Malam)">19:30 (Prime Malam)</option>
+            <option value="21:00 (Closing)">21:00 (Closing)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" type="button" onclick="generatePackage()">Generate Paket</button>
+        <button class="btn-success" type="button" onclick="saveToQueue()">Simpan ke Antrean</button>
+      </div>
     </div>
 
     <div class="card">
-      <h2 class="card-title">Daftar Antrean Tersimpan</h2>
-      <div id="queueList">
-        <p class="sub">Belum ada draf tersimpan. Buat draf di atas lalu simpan ke antrean.</p>
+      <div class="card-title">Hasil Paket Konten Siap Pakai</div>
+
+      <div class="out-group">
+        <div class="out-head">
+          <span class="out-label">PROMPT VISUAL (TANGAN + PRODUK MEWAH)</span>
+          <button class="btn-secondary" type="button" onclick="copyById('outVisualPrompt')">Salin Prompt</button>
+        </div>
+        <textarea id="outVisualPrompt" style="min-height: 92px;" placeholder="Prompt realistis hanya menampilkan tangan memegang produk tanpa wajah..."></textarea>
       </div>
+
+      <div class="out-group">
+        <div class="out-head">
+          <span class="out-label">JUDUL VIDEO / PRODUK</span>
+          <button class="btn-secondary" type="button" onclick="copyById('outTitle')">Salin Judul</button>
+        </div>
+        <textarea id="outTitle" style="min-height: 52px;" placeholder="Judul otomatis muncul di sini..."></textarea>
+      </div>
+
+      <div class="out-group">
+        <div class="out-head">
+          <span class="out-label">CAPTION PROMOSI</span>
+          <button class="btn-secondary" type="button" onclick="copyById('outCaption')">Salin Caption</button>
+        </div>
+        <textarea id="outCaption" placeholder="Caption otomatis muncul di sini..."></textarea>
+      </div>
+
+      <div class="out-group">
+        <div class="out-head">
+          <span class="out-label">HASHTAG</span>
+          <button class="btn-secondary" type="button" onclick="copyById('outHashtags')">Salin Hashtag</button>
+        </div>
+        <textarea id="outHashtags" style="min-height: 54px;" placeholder="#hashtag otomatis muncul di sini..."></textarea>
+      </div>
+
+      <div class="out-group">
+        <div class="out-head">
+          <span class="out-label">NASKAH / ARAHAN SHOT (15–30 DETIK)</span>
+          <button class="btn-secondary" type="button" onclick="copyById('outScript')">Salin Naskah</button>
+        </div>
+        <textarea id="outScript" style="min-height: 110px;" placeholder="Arahan shot tangan dan naskah singkat muncul di sini..."></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Antrean &amp; Jadwal Harian</div>
+
+      <div class="row-2" style="margin-bottom: 12px;">
+        <select id="filterStatus" onchange="renderQueue()">
+          <option value="all">Semua Antrean</option>
+          <option value="pending">Belum Diposting</option>
+          <option value="done">Sudah Diposting</option>
+        </select>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" style="flex:1;" type="button" onclick="exportBackup()">Backup</button>
+          <button class="btn-danger" type="button" onclick="clearDone()">Hapus Selesai</button>
+        </div>
+      </div>
+
+      <div id="queueList"></div>
     </div>
   </div>
 
-  <script>
-    const STORAGE_KEY = "robinstore_autopilot_queue_v1";
-    const productInput = document.getElementById("productName");
-    const linkInput = document.getElementById("affiliateLink");
-    const platformInput = document.getElementById("platform");
-    const captionOutput = document.getElementById("captionOutput");
-    const queueList = document.getElementById("queueList");
-    const countDrafts = document.getElementById("countDrafts");
-    const statusMsg = document.getElementById("statusMsg");
+  <div class="toast" id="toast">Tersalin</div>
 
-    function setStatus(msg) {
-      statusMsg.textContent = msg;
-      setTimeout(() => {
-        if (statusMsg.textContent === msg) statusMsg.textContent = "";
-      }, 3000);
+  <script>
+    const STORAGE_KEY = "robinstore_autopilot_hand_v1";
+    const DAILY_TARGET = 5;
+
+    function getTodayKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
     }
 
     function loadQueue() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
         return [];
       }
     }
 
-    function saveQueue(items) {
+    function saveQueueData(items) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      updateStats(items);
       renderQueue();
     }
 
-    function renderQueue() {
-      const items = loadQueue();
-      countDrafts.textContent = String(items.length);
+    function autoDetectFromLink() {
+      const nameInput = document.getElementById("productName");
+      const linkInput = document.getElementById("productLink").value.trim();
+      if (!linkInput || nameInput.value.trim()) return;
 
-      if (!items.length) {
-        queueList.innerHTML = '<p class="sub">Belum ada draf tersimpan. Buat draf di atas lalu simpan ke antrean.</p>';
-        return;
+      try {
+        const url = new URL(linkInput);
+        const parts = url.pathname.split("/").filter(Boolean);
+        const slug = parts.find((p) => p.includes("-") && p.length > 6) || "";
+        if (slug) {
+          const cleaned = slug
+            .replace(/-i\.\d+\.\d+.*$/i, "")
+            .replace(/[-_]+/g, " ")
+            .replace(/\b\w/g, (c) => c.toUpperCase())
+            .trim();
+          if (cleaned.length > 2) {
+            nameInput.value = cleaned;
+          }
+        }
+      } catch (e) {
+        // Abaikan URL yang belum lengkap
+      }
+    }
+
+    function slugTag(text) {
+      return (text || "produk")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "")
+        .slice(0, 18) || "produk";
+    }
+
+    function generatePackage() {
+      const link = document.getElementById("productLink").value.trim() || "https://contoh.link/produk-anda";
+      let product = document.getElementById("productName").value.trim();
+      if (!product) {
+        product = "Produk Pilihan Robinstore";
+        document.getElementById("productName").value = product;
       }
 
-      queueList.innerHTML = items
-        .map((item, idx) => `
-          <div class="queue-item">
-            <div class="queue-top">
-              <span>#${idx + 1} • ${escapeHtml(item.platform)}</span>
-              <span>${escapeHtml(item.product)}</span>
-            </div>
-            <p class="queue-text">${escapeHtml(item.caption)}</p>
-          </div>
-        `)
-        .join("");
+      const handPose = document.getElementById("handPose").value;
+      const luxuryMood = document.getElementById("luxuryMood").value;
+      const platform = document.getElementById("platformSelect").value;
+      const slot = document.getElementById("slotSelect").value;
+      const mainTag = slugTag(product);
+
+      const visualPrompt = [
+        `Realistic vertical 9:16 shot showing ONLY a human hand holding "${product}" (${handPose}).`,
+        `No face, no head, no full person visible. Clean manicured hand, natural skin texture, high-end editorial luxury aesthetic.`,
+        `Atmosphere & lighting: ${luxuryMood}, soft diffused studio light, subtle reflections, sharp focus on the product, shallow depth of field, photorealistic, 4k.`
+      ].join(" ");
+
+      const title = `${product} — Tampilan Mewah & Praktis (${slot})`;
+
+      const caption = [
+        `Detail ${product} dengan nuansa ${luxuryMood} yang bikin tampilannya makin berkelas.`,
+        `Simple, bersih, dan langsung menonjolkan kualitas produknya untuk ${platform}.`,
+        `Cek produknya di sini: ${link}`
+      ].join("\n\n");
+
+      const hashtags = `#robinstore #aestheticproduct #luxuryvibes #racun${mainTag} #handholding #${mainTag}`;
+
+      const script = [
+        `[0-3s SHOT]: ${handPose} — tampilkan "${product}" langsung di fokus utama tanpa wajah.`,
+        `[3-15s DETAIL]: Gerakkan perlahan dengan pencahayaan ${luxuryMood} agar tekstur dan bentuk produk terlihat jelas & mewah.`,
+        `[15-25s NILAI]: Tunjukkan kepraktisan penggunaan produk di keseharian.`,
+        `[25-30s CTA]: Arahkan penonton mengecek detail & promo lewat link produk.`
+      ].join("\n");
+
+      document.getElementById("outVisualPrompt").value = visualPrompt;
+      document.getElementById("outTitle").value = title;
+      document.getElementById("outCaption").value = caption;
+      document.getElementById("outHashtags").value = hashtags;
+      document.getElementById("outScript").value = script;
+
+      showToast("Paket visual tangan & produk dibuat");
+    }
+
+    function saveToQueue() {
+      const title = document.getElementById("outTitle").value.trim();
+      const prompt = document.getElementById("outVisualPrompt").value.trim();
+      if (!title && !prompt) {
+        generatePackage();
+      }
+
+      const item = {
+        id: "item_" + Date.now(),
+        createdDate: getTodayKey(),
+        postedDate: null,
+        done: false,
+        product: document.getElementById("productName").value.trim() || "Produk Pilihan Robinstore",
+        link: document.getElementById("productLink").value.trim() || "https://contoh.link/produk-anda",
+        handPose: document.getElementById("handPose").value,
+        luxuryMood: document.getElementById("luxuryMood").value,
+        platform: document.getElementById("platformSelect").value,
+        slot: document.getElementById("slotSelect").value,
+        visualPrompt: document.getElementById("outVisualPrompt").value.trim(),
+        title: document.getElementById("outTitle").value.trim(),
+        caption: document.getElementById("outCaption").value.trim(),
+        hashtags: document.getElementById("outHashtags").value.trim(),
+        script: document.getElementById("outScript").value.trim()
+      };
+
+      const items = loadQueue();
+      items.unshift(item);
+      saveQueueData(items);
+      showToast("Tersimpan ke antrean harian");
+    }
+
+    function copyText(text, label = "Teks") {
+      if (!text) {
+        showToast("Belum ada teks untuk disalin");
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} disalin`));
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(`${label} disalin`);
+      }
+    }
+
+    function copyById(id) {
+      copyText(document.getElementById(id).value, "Konten");
+    }
+
+    function toggleDone(id) {
+      const items = loadQueue().map((it) => {
+        if (it.id === id) {
+          const nextDone = !it.done;
+          return {
+            ...it,
+            done: nextDone,
+            postedDate: nextDone ? getTodayKey() : null
+          };
+        }
+        return it;
+      });
+      saveQueueData(items);
+    }
+
+    function deleteItem(id) {
+      const items = loadQueue().filter((it) => it.id !== id);
+      saveQueueData(items);
+      showToast("Item dihapus");
+    }
+
+    function clearDone() {
+      const items = loadQueue().filter((it) => !it.done);
+      saveQueueData(items);
+      showToast("Item selesai dibersihkan");
+    }
+
+    function exportBackup() {
+      copyText(JSON.stringify(loadQueue(), null, 2), "Backup JSON");
+    }
+
+    function updateStats(items) {
+      const today = getTodayKey();
+      const doneToday = items.filter((it) => it.done && it.postedDate === today).length;
+      document.getElementById("statQueue").textContent = String(items.length);
+      document.getElementById("statToday").textContent = `${doneToday} / ${DAILY_TARGET}`;
     }
 
     function escapeHtml(str) {
-      return String(str)
+      return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    document.getElementById("btnGenerate").addEventListener("click", () => {
-      const product = productInput.value.trim() || "Produk Unggulan Pilihan";
-      const link = linkInput.value.trim() || "(Tambahkan link afiliasi Anda)";
-      const platform = platformInput.value;
-
-      captionOutput.value =
-`Lagi cari rekomendasi praktis buat kebutuhan harian? Cek ${product} ini—praktis dipakai dan cocok untuk rutinitasmu di ${platform}.
-
-Keunggulan utama:
-- Desain ringkas & mudah digunakan
-- Cocok untuk pemakaian harian maupun konten
-- Kualitas sesuai kebutuhan
-
-Cek detail & promonya di sini:
-${link}
-
-#Robinstore #RekomendasiProduk #Afiliasi #Autopilot`;
-
-      setStatus("Draf promosi berhasil dibuat.");
-    });
-
-    document.getElementById("btnSaveQueue").addEventListener("click", () => {
-      const caption = captionOutput.value.trim();
-      if (!caption) {
-        setStatus("Buat atau isi draf terlebih dahulu sebelum menyimpan.");
-        return;
-      }
-
-      const items = loadQueue();
-      items.unshift({
-        product: productInput.value.trim() || "Produk Unggulan",
-        platform: platformInput.value,
-        caption,
-        createdAt: new Date().toISOString()
+    function renderQueue() {
+      const listEl = document.getElementById("queueList");
+      const filter = document.getElementById("filterStatus").value;
+      const items = loadQueue().filter((it) => {
+        if (filter === "pending") return !it.done;
+        if (filter === "done") return it.done;
+        return true;
       });
-      saveQueue(items);
-      setStatus("Draf tersimpan ke antrean lokal.");
-    });
 
-    document.getElementById("btnCopy").addEventListener("click", async () => {
-      const text = captionOutput.value.trim();
-      if (!text) {
-        setStatus("Tidak ada teks untuk disalin.");
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty">Belum ada item di filter ini. Tempel link lalu klik Generate Paket &amp; Simpan ke Antrean.</div>`;
         return;
       }
-      try {
-        await navigator.clipboard.writeText(text);
-        setStatus("Teks berhasil disalin ke clipboard.");
-      } catch {
-        captionOutput.select();
-        document.execCommand("copy");
-        setStatus("Teks disalin.");
-      }
-    });
 
-    renderQueue();
+      listEl.innerHTML = items.map((it) => {
+        const fullPost = [it.title, it.caption, it.hashtags].filter(Boolean).join("\n\n");
+        return `
+          <div class="queue-item">
+            <div class="queue-top">
+              <div>
+                <span class="pill">${escapeHtml(it.platform)}</span>
+                <span class="pill">${escapeHtml(it.slot)}</span>
+                ${it.done ? `<span class="pill pill-done">Selesai</span>` : ""}
+                <div style="font-weight:700; margin-top:6px;">${escapeHtml(it.product)}</div>
+              </div>
+              <button class="btn-danger" type="button" onclick="deleteItem('${it.id}')">Hapus</button>
+            </div>
+            <div class="queue-meta">${escapeHtml(it.luxuryMood || "")} • ${escapeHtml(it.link)}</div>
+            <div style="font-size:13px; white-space:pre-line;">${escapeHtml(it.caption || it.title)}</div>
+            <div class="queue-actions">
+              <button class="btn-secondary" type="button" onclick='copyText(${JSON.stringify(it.visualPrompt || "")}, "Prompt visual")'>Salin Prompt</button>
+              <button class="btn-secondary" type="button" onclick='copyText(${JSON.stringify(fullPost)}, "Paket posting")'>Salin Post</button>
+              <button class="btn-secondary" type="button" onclick="toggleDone('${it.id}')">${it.done ? "Batal Selesai" : "Tandai Diposting"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    (function init() {
+      const items = loadQueue();
+      if (!items.length) {
+        const starter = [{
+          id: "item_hand_starter_1",
+          createdDate: getTodayKey(),
+          postedDate: null,
+          done: false,
+          product: "Parfum Oud Elegan 50ml",
+          link: "https://contoh.link/produk-anda",
+          handPose: "Tangan elegan memegang produk di tengah frame",
+          luxuryMood: "Warm Luxury Marble & Soft Golden Light",
+          platform: "TikTok & Shopee",
+          slot: "19:30 (Prime Malam)",
+          visualPrompt: "Realistic vertical 9:16 shot showing ONLY a human hand holding \"Parfum Oud Elegan 50ml\" (Tangan elegan memegang produk di tengah frame). No face, no head, no full person visible. Clean manicured hand, natural skin texture, high-end editorial luxury aesthetic. Atmosphere & lighting: Warm Luxury Marble & Soft Golden Light, soft diffused studio light, subtle reflections, sharp focus on the product, shallow depth of field, photorealistic, 4k.",
+          title: "Parfum Oud Elegan 50ml — Tampilan Mewah & Praktis (19:30 (Prime Malam))",
+          caption: "Detail Parfum Oud Elegan 50ml dengan nuansa Warm Luxury Marble & Soft Golden Light yang bikin tampilannya makin berkelas.\n\nCek produknya di sini: https://contoh.link/produk-anda",
+          hashtags: "#robinstore #aestheticproduct #luxuryvibes #racunparfumoudelegan50ml #handholding",
+          script: "[0-3s SHOT]: Tangan elegan memegang produk di tengah frame — tampilkan \"Parfum Oud Elegan 50ml\" langsung di fokus utama tanpa wajah.\n[3-15s DETAIL]: Gerakkan perlahan dengan pencahayaan Warm Luxury Marble & Soft Golden Light.\n[25-30s CTA]: Arahkan penonton mengecek detail & promo lewat link produk."
+        }];
+        saveQueueData(starter);
+      } else {
+        updateStats(items);
+        renderQueue();
+      }
+    })();
   </script>
 </body>
-  </html>
+</html>
